@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- WinRT API(Bluetooth, SMTC) 사용을 위해 Windows 10 SDK 버전 지정 -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <!-- 트레이 아이콘(NotifyIcon)을 WinForms에서 빌려 쓰기 위해 필요 -->
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- [신규 추가] 배포(Publish)용 메타데이터 ───────────────────────── -->
+    <AssemblyName>OverDeck</AssemblyName>
+    <RootNamespace>Widget_base1</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Company>WindowProgramming</Company>
+    <Product>OverDeck</Product>
+    <Description>화면 우측 슬라이드 데스크보드 위젯</Description>
+    <Copyright>© 2026 team</Copyright>
+
+    <!-- [신규 추가] 단일 EXE 배포 옵션 ─────────────────────────────────
+         dotnet publish 또는 Visual Studio "게시" 사용 시 적용됨
+         일반 빌드(Debug/Release)에는 영향 없음 -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+
+    <!-- 아이콘 적용 (app.ico 파일을 프로젝트 루트에 두면 자동 적용)
+         지금은 파일이 없으므로 주석 처리. 만들면 주석 해제. -->
+    <!-- <ApplicationIcon>app.ico</ApplicationIcon> -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 화면 밝기 WMI 쿼리에 필요 -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- ICO 파일을 만들면 아래 블록도 주석 해제하여 빌드 결과에 포함시킴 -->
+  <!--
+  <ItemGroup>
+    <Content Include="app.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  -->
+</Project>

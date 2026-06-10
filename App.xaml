@@ -1,0 +1,28 @@
+<!--
+    =====================================================================
+    App.xaml — 애플리케이션 전체 설정 파일
+    =====================================================================
+    WPF 앱의 최상위 설정 파일. 앱이 시작될 때 가장 먼저 읽힌다.
+
+    핵심 설정 2가지:
+      1) Startup="Application_Startup"
+         → 앱이 켜질 때 MainWindow를 자동으로 띄우지 않고
+           App.xaml.cs의 Application_Startup 함수를 먼저 실행한다.
+           덕분에 프로그램 실행 직후 설정 창이 바로 뜨지 않는다.
+
+      2) ShutdownMode="OnExplicitShutdown"
+         → 창이 모두 닫혀도 앱이 자동 종료되지 않는다.
+           App.xaml.cs의 ShutdownApp()에서 명시적으로 Shutdown()을
+           호출해야만 프로그램이 완전히 종료된다.
+           위젯 창을 닫아도 백그라운드 감지가 계속 동작해야 하므로 필수.
+    =====================================================================
+-->
+<Application x:Class="Widget_base1.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Startup="Application_Startup"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <!-- 앱 전역에서 공유할 리소스(스타일, 색상 등)를 여기에 정의할 수 있다 -->
+    </Application.Resources>
+</Application>

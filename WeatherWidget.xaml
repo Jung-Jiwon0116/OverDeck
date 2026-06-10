@@ -1,0 +1,112 @@
+﻿<local:WidgetBase x:Class="Widget_base1.WeatherWidget"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Widget_base1"
+        Title="날씨"
+        Height="320"
+        Width="260">
+
+    <Border Background="#CC1F2937"
+            CornerRadius="15"
+            BorderBrush="#FFAAAAAA"
+            BorderThickness="1">
+
+        <Grid Margin="15">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 상단 -->
+            <Grid Grid.Row="0">
+
+                <StackPanel>
+                    <TextBlock Text="🌤 현재 날씨"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+
+                    <TextBlock Name="txtLocation"
+                               Text="위치 불러오는 중..."
+                               FontSize="11"
+                               Foreground="#CBD5E1"/>
+                </StackPanel>
+
+                
+            </Grid>
+
+            <!-- 중앙 -->
+            <StackPanel Grid.Row="1"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
+
+                <TextBlock Name="txtWeatherIcon"
+                           Text="⛅"
+                           FontSize="54"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,5"/>
+
+                <TextBlock Name="txtTemperature"
+                           Text="0°C"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Name="txtWeatherDesc"
+                           Text="날씨 정보"
+                           FontSize="15"
+                           Foreground="#E2E8F0"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,10"/>
+
+                <TextBlock Name="txtFeelsLike"
+                           Text="체감온도"
+                           FontSize="12"
+                           Foreground="#CBD5E1"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Name="txtHumidity"
+                           Text="습도"
+                           FontSize="12"
+                           Foreground="#CBD5E1"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Name="txtWind"
+                           Text="풍속"
+                           FontSize="12"
+                           Foreground="#CBD5E1"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- 하단 -->
+            <Grid Grid.Row="2"
+                  Margin="0,10,0,0">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Name="txtUpdatedAt"
+                           Text="업데이트 시간"
+                           VerticalAlignment="Center"
+                           FontSize="10"
+                           Foreground="#94A3B8"/>
+
+                <Button Name="btnRefresh"
+                        Grid.Column="1"
+                        Content="↻ 새로고침"
+                        Width="80"
+                        Height="28"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="btnRefresh_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</local:WidgetBase>

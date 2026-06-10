@@ -1,0 +1,103 @@
+<local:WidgetBase x:Class="Widget_base1.StickyNoteWidget"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Widget_base1"
+        Title="스티커 메모"
+        Height="250" Width="250"
+        ResizeMode="CanResize">
+
+    <Border Name="rootBorder"
+            Background="#F0FDF9E3"
+            CornerRadius="12"
+            BorderBrush="#80E8D87A"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Name="headerGrid"
+                  Grid.Row="0"
+                  Background="#BBEDE8B0"
+                  MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="＋"
+                        Width="32" Height="32"
+                        Background="Transparent" BorderThickness="0"
+                        FontSize="18" Foreground="#FF4A4A3A"
+                        Cursor="Hand" ToolTip="새 메모"
+                        Click="btnNewNote_Click"/>
+
+                <Button Grid.Column="1" Content="☰"
+                        Width="32" Height="32"
+                        Background="Transparent" BorderThickness="0"
+                        FontSize="16" Foreground="#FF4A4A3A"
+                        Cursor="Hand" ToolTip="메모 목록"
+                        Click="btnList_Click"/>
+
+                <Button Grid.Column="2" Content="🎨"
+                        Width="32" Height="32"
+                        Background="Transparent" BorderThickness="0"
+                        FontSize="14" Foreground="#FF4A4A3A"
+                        Cursor="Hand" ToolTip="색상 변경"
+                        Click="btnColor_Click"/>
+
+                <Button Grid.Column="3"
+                        Width="32" Height="32"
+                        Background="Transparent" BorderThickness="0"
+                        Cursor="Hand" ToolTip="삭제"
+                        Click="btnDelete_Click">
+                    <Button.Content>
+                        <Viewbox Width="14" Height="16">
+                            <Canvas Width="14" Height="16">
+                                <Path Data="M1,3 Q7,1 13,3"
+                                      Stroke="#FF4A4A3A" StrokeThickness="1.2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Fill="Transparent"/>
+                                <Path Data="M2,4 L1,15 Q7,16 13,15 L12,4 Z"
+                                      Stroke="#FF4A4A3A" StrokeThickness="1.2"
+                                      StrokeLineJoin="Round" Fill="Transparent"/>
+                                <Path Data="M5,3 Q7,1.5 9,3"
+                                      Stroke="#FF4A4A3A" StrokeThickness="1.2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Fill="Transparent"/>
+                            </Canvas>
+                        </Viewbox>
+                    </Button.Content>
+                </Button>
+
+                <Grid Grid.Column="4" Background="Transparent"
+                      MouseLeftButtonDown="Header_MouseLeftButtonDown"/>
+            </Grid>
+
+            <TextBox Name="txtContent"
+                     Grid.Row="1"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     FontSize="13"
+                     Foreground="#FF333300"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Padding="10,8,10,8"
+                     TextChanged="txtContent_TextChanged"/>
+
+            <TextBlock Name="txtSaveStatus"
+                       Grid.Row="2"
+                       Text=""
+                       FontSize="9"
+                       Foreground="#FFAAA966"
+                       HorizontalAlignment="Left"
+                       Margin="8,2,0,4"/>
+        </Grid>
+    </Border>
+</local:WidgetBase>

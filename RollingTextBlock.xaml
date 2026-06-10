@@ -1,0 +1,37 @@
+<UserControl x:Class="Widget_base1.RollingTextBlock"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ClipToBounds="True">
+    <!--
+        스코어/날씨 숫자가 롤러처럼 굴러가며 교체되는 효과.
+
+        사용법 (XAML에서):
+            <local:RollingTextBlock x:Name="rollerScore"
+                FontSize="48" FontWeight="Bold" Foreground="White"
+                Text="0"/>
+
+        코드에서 값 변경:
+            rollerScore.UpdateValue("3");
+
+        구조:
+            Grid (ClipToBounds=True)
+            ├─ txtCurrent : 현재 보이는 값 → 아래로 밀려나며 사라짐
+            └─ txtNext    : 새 값 → 위에서 내려오며 나타남
+    -->
+    <Grid Name="rootGrid">
+        <TextBlock Name="txtCurrent"
+                   FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontWeight="{Binding FontWeight, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   VerticalAlignment="Center"/>
+
+        <TextBlock Name="txtNext"
+                   Opacity="0"
+                   FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontWeight="{Binding FontWeight, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   VerticalAlignment="Center"/>
+    </Grid>
+</UserControl>
