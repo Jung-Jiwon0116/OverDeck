@@ -1,5 +1,5 @@
 # OverDeck
-Developed Windows-based organic interworking without heterogeneity and user-customized widget with C#
+Developed a C# based Windows organic interworking without heterogeneity and user-customized widget
 
 ## Menu Bar
 OverDeck's menu bar is a central hub for widget management and user settings.
