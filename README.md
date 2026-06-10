@@ -25,7 +25,7 @@ Manage at a glance from the menu bar.
 - Press the button of the playing widget to separate it into a mini widget
 - 30-second automatic real-time update
 
-## Calender Widget
+## Calendar Widget
 - Click Date → Add Schedule and Notification Immediately
 - HH: Set event/notification time with mm dial
 - Bottom right toast pop-up when notifications are reached
